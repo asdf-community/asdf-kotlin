@@ -1,4 +1,4 @@
-FROM ubuntu:resolute-20261105.1
+FROM ubuntu:resolute-20261123
 
 RUN \
   apt update && \
