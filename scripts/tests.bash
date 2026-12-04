@@ -50,7 +50,7 @@ function return_non_empty_array() {
 }
 
 function install_requirements() {
-  if ! asdf plugin list | grep -qx 'java'; then
+  if ! grep -qx 'java' < <(asdf plugin list); then
     asdf plugin add java https://github.com/halcyon/asdf-java.git
   fi
   msg_info "Will try to install java's ${JAVA_LEGACY_VERSION} and ${JAVA_CURRENT_VERSION}"
