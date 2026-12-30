@@ -78,11 +78,11 @@ get_native_download_path() {
   local check_url="${GH_REPO}/releases/expanded_assets/v${ASDF_INSTALL_VERSION}"
   grep_option="$(get_grep_options)"
   tempdir="$(create_temp_dir)"
-  check_regex="/JetBrains/kotlin/releases/download/v${ASDF_INSTALL_VERSION}/$(get_native_regex_pattern)"
+  check_regex="/JetBrains/kotlin/releases/download/v${ASDF_INSTALL_VERSION}/$(get_native_regex_pattern)\""
   local temp_html="${tempdir}/github-kotlin.html"
   curl -s --disable "${check_url}" -o "${temp_html}"
   if grep -q "${grep_option}" "${check_regex}" "${temp_html}"; then
-    native_download_path="$(grep "${grep_option}" "${check_regex}" "${temp_html}" | grep -v 'sha256' | cut -f2 -d '"')"
+    native_download_path="$(grep "${grep_option}" "${check_regex}" "${temp_html}" | cut -f2 -d '"')"
   fi
   rm -rf "${tempdir}"
   echo "${native_download_path}"
@@ -132,7 +132,7 @@ get_grep_options() {
 }
 
 get_native_regex_pattern() {
-  echo -n "kotlin-native-(prebuilt-)?$(get_kernel)-($(get_arch)-)?\d+\.\d+\.\d+[^.]*.tar.gz"
+  echo -n "kotlin-native-(prebuilt-)?$(get_kernel)-($(get_arch)-)?[0-9]+\.[0-9]+\.[0-9]+[^.]*\.tar\.gz"
 }
 
 create_temp_dir() {
