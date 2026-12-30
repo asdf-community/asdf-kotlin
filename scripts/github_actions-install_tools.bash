@@ -59,7 +59,7 @@ function get_latest_github_tag() {
   local remove_v="${3:-false}"
   local latest_tag
   latest_tag="$(curl -s "https://api.github.com/repos/${owner}/${repo}/releases/latest" | jq -r .tag_name)"
-  if [[ "${remove_v}" == 'true' ]]; then
+  if [[ ${remove_v} == 'true' ]]; then
     echo -n "${latest_tag}" | tr -d 'v'
     return 0
   fi
